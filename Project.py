@@ -73,7 +73,7 @@ for i, sector in enumerate(sectors):
 for j in range(i + 1, len(axes)):
     fig.delaxes(axes[j])
 
-#targeting a sector
+#targeting a sector since we just want to focus on one sector,  I am going to try to get other sectors to see how well the models would do against other sectors. 
 plt.tight_layout()
 plt.show() # This shows everything at once
 target_sector = 'Technology' 
@@ -133,7 +133,7 @@ else:
     print(f"\nData Split for {target_sector}:")
     print(f"Train: {len(X_train_s)} | Val: {len(X_val_s)} | Test: {len(X_test_s)}")
 
-# Multimodel compar
+# Multimodel compare
     models = {
         "Random Forest": RandomForestClassifier(n_estimators=100, random_state=42),
         "Gradient Boosting": GradientBoostingClassifier(random_state=42),
@@ -154,7 +154,7 @@ else:
         # Predict on Validation Set
         preds = model.predict(X_val_s)
         
-        # Calculate Metrics
+        # Calculate the metrics
         acc = accuracy_score(y_val_s, preds)
         prec = precision_score(y_val_s, preds)
         rec = recall_score(y_val_s, preds)
@@ -164,7 +164,7 @@ else:
         
         print(f"{name:<20} | {acc:<10.2%} | {prec:<10.2%} | {rec:<10.2%}")
 
-    # Identify the best model based on accuract
+    # Identify the best model based on accuracy
     best_model_name = max(all_metrics, key=lambda x: all_metrics[x]['Accuracy'])
     best_model = models[best_model_name]
 
