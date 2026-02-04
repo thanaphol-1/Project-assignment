@@ -23,6 +23,7 @@ from sklearn.neighbors import KNeighborsClassifier
 from imblearn.over_sampling import SMOTE
 from sklearn.impute import KNNImputer
 
+
 # 'r' before the string tells Python to ignore the backslashes
 df = pd.read_csv(r"D:\Thanaphol work\2018_Financial_Data.csv")
 
@@ -146,6 +147,7 @@ else:
     print("\n--- Evaluating Models on Validation Set ---")
     print(f"{'Model':<20} | {'Accuracy':<10} | {'Precision':<10} | {'Recall':<10}")
     print("-" * 60)
+    
 
     for name, model in models.items():
         # Train on Training Set
